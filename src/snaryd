@@ -1,1 +1,47 @@
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.Rectangle;
 
+class Projectile {
+    public double x;
+    public double y;
+    public double velocityX;
+    public double velocityY;
+
+    public int size = 14;
+    public int damage;
+    public boolean fromEnemy;
+    public int life = 180;
+
+    public Projectile(double x, double y, double velocityX, double velocityY,
+                      boolean fromEnemy, int damage) {
+        this.x = x;
+        this.y = y;
+        this.velocityX = velocityX;
+        this.velocityY = velocityY;
+        this.fromEnemy = fromEnemy;
+        this.damage = damage;
+    }
+
+    public void update() {
+        x += velocityX;
+        y += velocityY;
+        life--;
+    }
+
+    public Rectangle getBounds() {
+        return new Rectangle((int) x, (int) y, size, size);
+    }
+
+    public boolean isOutside(int width, int height) {
+        return life <= 0 || x < -size || x > width + size
+            || y < -size || y > height + size;
+    }
+
+    public void draw(Graphics2D g) {
+        g.setColor(fromEnemy ? new Color(255, 110, 60) : new Color(255, 235, 90));
+        g.fillOval((int) x, (int) y, size, size);
+        g.setColor(new Color(255, 255, 255, 150));
+        g.drawOval((int) x, (int) y, size, size);
+    }
+}
