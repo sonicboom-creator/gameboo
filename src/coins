@@ -1,1 +1,30 @@
-
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.Rectangle;
+import java.awt.image.BufferedImage;
+class Coin {
+    public int x;
+    public int y;
+    public int size = 24;
+    public boolean collected;
+    public BufferedImage sprite;
+    public Coin(int x, int y, BufferedImage sprite) {
+        this.x = x;
+        this.y = y;
+        this.sprite = sprite;
+    }
+    public Rectangle getBounds() {
+        return new Rectangle(x, y, size, size);
+    }
+    public void draw(Graphics2D g) {
+        if (collected) return;
+        if (sprite != null) {
+            g.drawImage(sprite, x, y, size, size, null);
+        } else {
+            g.setColor(new Color(255, 205, 35));
+            g.fillOval(x, y, size, size);
+            g.setColor(new Color(255, 245, 150));
+            g.drawOval(x + 5, y + 4, size - 10, size - 8);
+        }
+    }
+}
