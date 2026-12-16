@@ -1,1 +1,64 @@
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.Rectangle;
+import java.awt.image.BufferedImage;
 
+class Platform {
+    public int x;
+    public int y;
+    public int width;
+    public int height;
+
+    public Color surfaceColor = new Color(65, 165, 75);
+    public Color sideColor = new Color(115, 75, 45);
+
+    public boolean moving;
+    public int movementRange;
+    public int movementSpeed = 1;
+    public int startX;
+    public int direction = 1;
+
+    public BufferedImage sprite;
+
+    public Platform(int x, int y, int width, int height) {
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
+        startX = x;
+    }
+
+    public void update() {
+        if (!moving || movementRange <= 0) return;
+
+        x += movementSpeed * direction;
+
+        if (x > startX + movementRange) direction = -1;
+        if (x < startX - movementRange) direction = 1;
+    }
+
+    public Rectangle getBounds() {
+        return new Rectangle(x, y, width, height);
+    }
+
+    public void draw(Graphics2D g) {
+        if (sprite != null) {
+            g.drawImage(sprite, x, y, width, height, null);
+            return;
+        }
+
+        g.setColor(sideColor);
+        g.fillRoundRect(x, y, width, height, 8, 8);
+
+        g.setColor(surfaceColor);
+        g.fillRoundRect(x, y, width, 9, 8, 8);
+
+        g.setColor(new Color(255, 255, 255, 55));
+        g.drawLine(x + 8, y + 3, x + width - 8, y + 3);
+
+        g.setColor(new Color(40, 35, 30, 80));
+        for (int i = 0; i < width / 35; i++) {
+            g.fillOval(x + 12 + i * 35, y + 15, 5, 4);
+        }
+    }
+}
